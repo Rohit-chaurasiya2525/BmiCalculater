@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BMI Calculator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 360px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #667eea;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        #results {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #f3f4f6;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .weight-guide {
+            margin-top: 20px;
+        }
+
+        .weight-guide h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: #444;
+        }
+
+        .weight-guide p {
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 6px;
+            background: #f9fafb;
+        }
+
+        #under-weight { border-left: 4px solid #3b82f6; }
+        #normal { border-left: 4px solid #22c55e; }
+        #over { border-left: 4px solid #ef4444; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>BMI Calculator</h1>
+
+    <label>Weight (kg)</label>
+    <input id="wei" type="text" placeholder="Enter weight">
+
+    <label>Height (cm)</label>
+    <input id="hei" type="text" placeholder="Enter height">
+
+    <button id="btns">Calculate BMI</button>
+
+    <div id="results">Your result will appear here</div>
+
+    <div class="weight-guide">
+        <h3>BMI Weight Guide</h3>
+        <p id="under-weight">Under Weight: Less than 18.6</p>
+        <p id="normal">Normal Range: 18.6 – 24.9</p>
+        <p id="over">Overweight: Greater than 24.9</p>
+    </div>
+</div>
+
+<script>
+    const weightInput = document.querySelector('#wei');
+    const heightInput = document.querySelector('#hei');
+    const btn = document.getElementById("btns");
+
+    btn.addEventListener('click', () => {
+        const weight = parseFloat(weightInput.value);
+        const height = parseFloat(heightInput.value);
+
+        if (isNaN(weight) || isNaN(height)) {
+            alert("Please enter valid numbers");
+            return;
+        }
+
+        const heightMeter = height / 100;
+        const bmi = weight / (heightMeter * heightMeter);
+
+        document.getElementById("results").innerText =
+            `Your BMI is ${bmi.toFixed(2)}`;
+
+        if (bmi < 18.6) {
+            document.getElementById('under-weight').innerText =
+                `Under Weight: ${bmi.toFixed(2)}`;
+        } else if (bmi <= 24.9) {
+            document.getElementById('normal').innerText =
+                `Normal Range: ${bmi.toFixed(2)}`;
+        } else {
+            document.getElementById('over').innerText =
+                `Overweight: ${bmi.toFixed(2)}`;
+        }
+    });
+</script>
+
+</body>
+</html>
